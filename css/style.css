@@ -1,0 +1,15 @@
+/* CUSY - stili personalizzati (anteprima) */
+html{scroll-behavior:smooth}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+.thread-decor{z-index:0!important;opacity:.28}
+header{z-index:50!important;background:rgba(251,248,244,.96)!important}
+.text-dorato{color:#7a5c22!important}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #55684f;outline-offset:3px;border-radius:6px}
+.servizio-item,.gallery-card{cursor:pointer}
+.gallery-card[hidden]{display:none!important}
+.gallery-cta{display:inline-block;margin-top:.6rem;padding:.45rem .9rem;border-radius:999px;background:#55684f;color:#fbf8f4;font-size:.75rem;font-weight:600;text-decoration:none}
+.gallery-cta:hover{background:#3b3330}
+@keyframes swing{0%{transform:rotate(1deg)}50%{transform:rotate(-2deg)}100%{transform:rotate(1deg)}}
+.gallery-card:hover{animation:swing 2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gallery-card:hover{animation:none}}
