@@ -13,3 +13,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 @keyframes swing{0%{transform:rotate(1deg)}50%{transform:rotate(-2deg)}100%{transform:rotate(1deg)}}
 .gallery-card:hover{animation:swing 2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gallery-card:hover{animation:none}}
+
+section[id]{scroll-margin-top:92px}
+details summary::-webkit-details-marker{color:#7a5c22}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
