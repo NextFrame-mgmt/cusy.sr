@@ -1,6 +1,6 @@
 // CUSY - script principale (anteprima)
-// TODO DA CONFERMARE: sostituire il numero segnaposto con il WhatsApp reale.
-const WHATSAPP_NUMBER='393331234567';
+// WhatsApp confermato: +39 333 541 3189
+const WHATSAPP_NUMBER='393335413189';
 const waLink=(msg)=>'https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg);
 document.addEventListener('DOMContentLoaded',()=>{
 const cursor=document.getElementById('custom-cursor');
