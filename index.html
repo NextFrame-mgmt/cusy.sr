@@ -97,10 +97,11 @@ body.menu-open .mobile-menu a:nth-child(6){transition-delay:.4s}
 @keyframes fadein{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .hero-note{margin-top:26px;font-size:14px;color:var(--morbido);display:flex;gap:18px;flex-wrap:wrap;opacity:0;animation:fadein 1s .9s var(--ease) forwards}
 .hero-note b{color:var(--inchiostro)}
-.hero-media{position:relative;opacity:0;animation:fadein 1.2s .35s var(--ease) forwards}
+.hero-media{position:relative;opacity:0;animation:fadein 1.2s .35s var(--ease) forwards;--frame-offset:14px}
+.hero-frame-wrap{position:relative;width:calc(100% - var(--frame-offset));margin-top:var(--frame-offset)}
 .arco{border-radius:999px 999px 26px 26px;overflow:hidden;aspect-ratio:4/5.1;box-shadow:var(--ombra);position:relative;background:var(--cipria)}
 .arco video{width:100%;height:112%;object-fit:cover;will-change:transform}
-.cornice{position:absolute;top:-16px;right:-16px;width:100%;height:100%;border:1.5px dashed var(--dorato);border-radius:999px 999px 26px 26px;opacity:.55;pointer-events:none}
+.cornice{position:absolute;top:calc(-1 * var(--frame-offset));right:calc(-1 * var(--frame-offset));width:100%;height:100%;border:1.5px dashed var(--dorato);border-radius:999px 999px 26px 26px;opacity:.55;pointer-events:none}
 .badge-foto{position:absolute;left:-34px;bottom:44px;background:var(--carta);border-radius:18px;padding:14px 18px;box-shadow:var(--ombra);
   display:flex;gap:12px;align-items:center;animation:galleggia 5.5s ease-in-out infinite;max-width:260px}
 @keyframes galleggia{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-11px) rotate(.6deg)}}
@@ -184,8 +185,9 @@ section{padding:110px 0;position:relative}
 #culla{background:linear-gradient(180deg,#faf6ef,#f3e7d8 55%,#faf6ef);overflow:hidden}
 #culla::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,var(--cipria) 0%,transparent 68%);top:-180px;left:-180px;opacity:.8}
 .culla-grid{position:relative;z-index:1;display:grid;grid-template-columns:.92fr 1.08fr;gap:64px;align-items:center}
-.culla-viewer{position:relative;max-width:460px;width:100%;margin:0 auto}
-.culla-cornice{position:absolute;top:-16px;left:-16px;width:100%;height:100%;border:1.5px dashed var(--dorato);border-radius:999px 999px 26px 26px;opacity:.55;pointer-events:none}
+.culla-viewer{position:relative;max-width:460px;width:100%;margin:0 auto;--frame-offset:14px}
+.culla-frame-wrap{position:relative;width:calc(100% - var(--frame-offset));margin:var(--frame-offset) 0 0 var(--frame-offset)}
+.culla-cornice{position:absolute;top:calc(-1 * var(--frame-offset));left:calc(-1 * var(--frame-offset));width:100%;height:100%;border:1.5px dashed var(--dorato);border-radius:999px 999px 26px 26px;opacity:.55;pointer-events:none}
 .culla-stage{position:relative;border-radius:999px 999px 26px 26px;overflow:hidden;aspect-ratio:9/13.5;max-height:680px;width:100%;
   background:var(--cipria);box-shadow:var(--ombra);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline-offset:4px}
 .culla-stage:active{cursor:grabbing}
@@ -201,15 +203,15 @@ section{padding:110px 0;position:relative}
 .culla-stage.esplorato .culla-hint{opacity:0}
 .culla-progresso{position:absolute;left:22px;right:22px;bottom:22px;height:4px;border-radius:999px;background:rgba(250,246,239,.45);z-index:3;pointer-events:none}
 .culla-progresso i{display:block;height:100%;width:0;border-radius:999px;background:var(--terra)}
-.culla-controlli{display:flex;align-items:center;gap:16px;margin-top:22px}
+.culla-controlli{display:flex;align-items:center;gap:16px;width:calc(100% - var(--frame-offset));margin:20px 0 0 var(--frame-offset);padding:0 4px}
 .culla-play{flex:none;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:var(--salvia-scuro);color:#fdfaf3;
   display:grid;place-items:center;box-shadow:0 14px 30px -14px rgba(63,81,56,.65);transition:transform .35s var(--ease),background .35s}
 .culla-play:hover{transform:translateY(-2px);background:var(--terra)}
 .culla-play svg{width:20px;height:20px}
-.culla-range{flex:1;appearance:none;-webkit-appearance:none;height:44px;border-radius:999px;background:transparent;cursor:pointer;min-width:0}
+.culla-range{flex:1 1 0;width:100%;appearance:none;-webkit-appearance:none;height:44px;margin:0;padding:0;border-radius:999px;background:transparent;cursor:pointer;min-width:0}
 .culla-range::-webkit-slider-runnable-track{height:4px;border-radius:999px;background:var(--cipria2)}
 .culla-range::-moz-range-track{height:4px;border-radius:999px;background:var(--cipria2)}
-.culla-range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--terra);border:3px solid #fdfaf3;box-shadow:0 6px 16px -6px rgba(62,45,28,.6)}
+.culla-range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--terra);border:3px solid #fdfaf3;box-shadow:0 6px 16px -6px rgba(62,45,28,.6)}
 .culla-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--terra);border:3px solid #fdfaf3;box-shadow:0 6px 16px -6px rgba(62,45,28,.6)}
 .culla-testo h2{font-size:clamp(40px,5.4vw,62px);margin:16px 0 18px}
 .culla-testo h2 em{font-style:italic;color:var(--salvia);font-weight:500}
@@ -388,8 +390,7 @@ footer{padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bott
   .hero-cta .btn{justify-content:center;width:100%}
   .hero-note{font-size:14.5px;gap:8px 16px;margin-top:22px}
   .hero-media{max-width:400px}
-  .cornice{right:-8px;top:-10px}
-  .culla-cornice{left:-8px;top:-10px}
+  .hero-media,.culla-viewer{--frame-offset:10px}
   .badge-foto{left:8px;bottom:18px;max-width:min(260px,calc(100% - 16px));padding:12px 14px}
   .scroll-hint{margin-top:44px}
   .marquee{margin-top:42px}
@@ -502,11 +503,13 @@ footer{padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bott
       </div>
     </div>
     <div class="hero-media">
+      <div class="hero-frame-wrap">
       <div class="cornice" aria-hidden="true"></div>
       <div class="arco">
-        <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="media/hero-poster-pancione.jpg" aria-label="Video di una futura mamma con il pancione accanto a una culla artigianale personalizzata">
+        <video id="heroVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="media/hero-poster-pancione.jpg" aria-label="Video di una futura mamma con il pancione accanto a una culla artigianale personalizzata">
           <source src="media/hero-loop-web.mp4" type="video/mp4">
         </video>
+      </div>
       </div>
       <div class="badge-foto">
         <img src="media/hero-poster.jpg" alt="Fiocco nascita personalizzato con il nome Andrea">
@@ -554,15 +557,17 @@ footer{padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bott
 <section id="culla">
   <div class="wrap culla-grid">
     <div class="culla-viewer rv">
+      <div class="culla-frame-wrap">
       <div class="culla-cornice" aria-hidden="true"></div>
       <div class="culla-stage" id="cullaStage" role="group" aria-label="Video trascinabile: dal pancione alla culla in fettuccia personalizzata. Trascina a destra o a sinistra per esplorare il filmato.">
         <span class="culla-badge">★ Pezzo forte</span>
-        <video id="cullaVideo" muted loop playsinline preload="auto" poster="media/hero-poster-pancione.jpg"
+        <video id="cullaVideo" muted loop playsinline webkit-playsinline preload="auto" poster="media/hero-poster-pancione.jpg"
                aria-label="Filmato di una futura mamma con il pancione accanto alla culla in fettuccia personalizzata con il nome Andrea">
           <source src="media/hero-loop-web.mp4" type="video/mp4">
         </video>
         <span class="culla-hint" aria-hidden="true"><span class="frecce">← →</span>Trascina per esplorare</span>
         <span class="culla-progresso" aria-hidden="true"><i id="cullaBarra"></i></span>
+      </div>
       </div>
       <div class="culla-controlli">
         <button class="culla-play" id="cullaPlay" type="button" aria-label="Guarda il video della culla" aria-pressed="false">
@@ -861,7 +866,6 @@ window.addEventListener('scroll',function(){
   if(!ticking){requestAnimationFrame(onScroll);ticking=true;}
 },{passive:true});
 onScroll();
-if(riduci&&video){video.removeAttribute('autoplay');video.pause();}
 
 var burger=document.getElementById('burger');
 burger.addEventListener('click',function(){
@@ -877,16 +881,91 @@ document.querySelectorAll('.mobile-menu a').forEach(function(a){
   });
 });
 
-/* culla: visualizzatore trascinabile (scrub sul video) */
+/* video hero + culla: autoplay iOS robusto, mai insieme, scrub culla */
 (function(){
-  var stage=document.getElementById('cullaStage'),
+  var hero=document.getElementById('heroVideo'),
+      stage=document.getElementById('cullaStage'),
       cv=document.getElementById('cullaVideo'),
       barra=document.getElementById('cullaBarra'),
       range=document.getElementById('cullaRange'),
       play=document.getElementById('cullaPlay'),
       icona=document.getElementById('cullaPlayIcona');
+  if(!hero&&!cv)return;
+
+  function prepara(v){
+    if(!v)return;
+    v.muted=true;v.defaultMuted=true;v.loop=true;
+    v.setAttribute('muted','');v.setAttribute('playsinline','');
+    v.setAttribute('webkit-playsinline','');
+    if(riduci){v.removeAttribute('autoplay');v.pause();}
+  }
+  prepara(hero);prepara(cv);
+
+  var heroRatio=0,cullaRatio=0,cullaPausaManuale=false,trascinando=false,scrubRange=false;
+  function tentaPlay(v,forza){
+    if(!v||(riduci&&!forza)||document.hidden)return;
+    prepara(v);
+    if(!v.paused)return;
+    try{
+      var pr=v.play();
+      if(pr&&pr.catch)pr.catch(function(){/* autoplay negato (batteria bassa/risparmio): riproviamo al primo tocco */});
+    }catch(e){/* mai errori in console per l'autoplay */}
+  }
+  function aggiornaRiproduzione(){
+    if(riduci){
+      if(hero)hero.pause();
+      if(cv)cv.pause();
+      return;
+    }
+    var heroVisibile=heroRatio>=0.15,cullaVisibile=cullaRatio>=0.3;
+    if(cullaVisibile&&(!heroVisibile||cullaRatio>=heroRatio)){
+      if(hero&&!hero.paused)hero.pause();
+      if(!trascinando&&!scrubRange&&!cullaPausaManuale)tentaPlay(cv);
+    }else if(heroVisibile){
+      if(cv&&!cv.paused)cv.pause();
+      tentaPlay(hero);
+    }else{
+      if(hero&&!hero.paused)hero.pause();
+      if(cv&&!cv.paused)cv.pause();
+    }
+  }
+  if('IntersectionObserver' in window){
+    var ioVideo=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.target===hero)heroRatio=en.isIntersecting?en.intersectionRatio:0;
+        if(en.target===stage){
+          var eraVisibile=cullaRatio>=0.3;
+          cullaRatio=en.isIntersecting?en.intersectionRatio:0;
+          if(cullaRatio>=0.3&&!eraVisibile)cullaPausaManuale=false;
+        }
+      });
+      aggiornaRiproduzione();
+    },{threshold:[0,0.15,0.3,0.5,0.75,1]});
+    if(hero)ioVideo.observe(hero);
+    if(stage)ioVideo.observe(stage);
+  }else{
+    heroRatio=1;aggiornaRiproduzione();
+  }
+  /* tentativi multipli: alcuni iPhone sbloccano l'autoplay solo a canplay o al primo gesto */
+  function riprova(){aggiornaRiproduzione();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',riprova);
+  else riprova();
+  [hero,cv].forEach(function(v){
+    if(!v)return;
+    v.addEventListener('loadedmetadata',riprova);
+    v.addEventListener('canplay',riprova);
+  });
+  window.addEventListener('pageshow',riprova);
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){if(hero)hero.pause();if(cv)cv.pause();}
+    else riprova();
+  });
+  ['pointerdown','touchstart','click','scroll'].forEach(function(ev){
+    window.addEventListener(ev,riprova,{passive:true});
+  });
+
   if(!stage||!cv)return;
-  var durata=0,pronto=false,trascinando=false,startX=0,startT=0,eraInPlay=false;
+  var durata=0,pronto=false,startX=0,startT=0;
   var ICONA_PLAY='M8 5.5v13l11-6.5z',ICONA_PAUSA='M7 5h3.6v14H7zM13.4 5H17v14h-3.6z';
   function aggiornaUI(){
     if(!durata)return;
@@ -901,8 +980,9 @@ document.querySelectorAll('.mobile-menu a').forEach(function(a){
   }
   cv.addEventListener('loadedmetadata',function(){
     durata=cv.duration||0;pronto=true;
-    /* prima vista: la culla finita, poi si esplora trascinando */
+    /* prima vista: la culla finita, poi parte/esplora */
     vaiA(durata*0.55);
+    aggiornaRiproduzione();
   });
   cv.addEventListener('timeupdate',aggiornaUI);
   function impostaPlay(inPlay){
@@ -912,25 +992,31 @@ document.querySelectorAll('.mobile-menu a').forEach(function(a){
   }
   play.addEventListener('click',function(){
     if(cv.paused){
-      var hero=document.getElementById('heroVideo');
+      cullaPausaManuale=false;
       if(hero&&!hero.paused)hero.pause();
-      cv.play();impostaPlay(true);stage.classList.add('esplorato');
+      tentaPlay(cv,true);stage.classList.add('esplorato');
     }else{
-      cv.pause();impostaPlay(false);
+      cullaPausaManuale=true;
+      cv.pause();
     }
   });
   cv.addEventListener('pause',function(){impostaPlay(false);});
   cv.addEventListener('play',function(){impostaPlay(true);});
   range.addEventListener('input',function(){
     if(!pronto)return;
-    cv.pause();impostaPlay(false);stage.classList.add('esplorato');
+    scrubRange=true;
+    cv.pause();stage.classList.add('esplorato');
     vaiA(durata*(range.value/1000));
+  });
+  range.addEventListener('change',function(){
+    scrubRange=false;
+    if(cullaRatio>=0.3&&!cullaPausaManuale)aggiornaRiproduzione();
   });
   stage.addEventListener('pointerdown',function(e){
     if(!pronto)return;
-    trascinando=true;startX=e.clientX;startT=cv.currentTime;eraInPlay=!cv.paused;
-    cv.pause();impostaPlay(false);
-    stage.setPointerCapture(e.pointerId);
+    trascinando=true;startX=e.clientX;startT=cv.currentTime;
+    cv.pause();
+    try{stage.setPointerCapture(e.pointerId);}catch(err){}
     stage.classList.add('esplorato');
   });
   stage.addEventListener('pointermove',function(e){
@@ -941,7 +1027,8 @@ document.querySelectorAll('.mobile-menu a').forEach(function(a){
   function fineTrascino(){
     if(!trascinando)return;
     trascinando=false;
-    /* resta in pausa sul fotogramma scelto: niente ripartenze a sorpresa */
+    /* al rilascio riprende da sola se la sezione è in vista */
+    if(cullaRatio>=0.3&&!cullaPausaManuale)aggiornaRiproduzione();
   }
   stage.addEventListener('pointerup',fineTrascino);
   stage.addEventListener('pointercancel',fineTrascino);
