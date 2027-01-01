@@ -98,10 +98,13 @@ body.menu-open .mobile-menu a:nth-child(6){transition-delay:.4s}
 .hero-note{margin-top:26px;font-size:14px;color:var(--morbido);display:flex;gap:18px;flex-wrap:wrap;opacity:0;animation:fadein 1s .9s var(--ease) forwards}
 .hero-note b{color:var(--inchiostro)}
 .hero-media{position:relative;opacity:0;animation:fadein 1.2s .35s var(--ease) forwards;--frame-offset:14px}
-.hero-frame-wrap{position:relative;width:calc(100% - var(--frame-offset));margin-top:var(--frame-offset)}
+.hero-frame-wrap{position:relative;width:calc(100% - 2*var(--frame-offset));margin:var(--frame-offset) auto 0}
 .arco{border-radius:999px 999px 26px 26px;overflow:hidden;aspect-ratio:4/5.1;box-shadow:var(--ombra);position:relative;background:var(--cipria)}
-.arco video{width:100%;height:112%;object-fit:cover;will-change:transform}
-.cornice{position:absolute;top:calc(-1 * var(--frame-offset));right:calc(-1 * var(--frame-offset));width:100%;height:100%;border:1.5px dashed var(--dorato);border-radius:999px 999px 26px 26px;opacity:.55;pointer-events:none}
+.arco video,.arco .hero-fallback{width:100%;height:112%;object-fit:cover;will-change:transform}
+.arco .hero-fallback{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .35s}
+.arco.fallback-attivo .hero-fallback{opacity:1}
+.arco.fallback-attivo video{opacity:0}
+.cornice{position:absolute;inset:calc(-1 * var(--frame-offset));border:1.5px dashed var(--dorato);border-radius:999px 999px 26px 26px;opacity:.55;pointer-events:none}
 .badge-foto{position:absolute;left:-34px;bottom:44px;background:var(--carta);border-radius:18px;padding:14px 18px;box-shadow:var(--ombra);
   display:flex;gap:12px;align-items:center;animation:galleggia 5.5s ease-in-out infinite;max-width:260px}
 @keyframes galleggia{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-11px) rotate(.6deg)}}
@@ -186,12 +189,14 @@ section{padding:110px 0;position:relative}
 #culla::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,var(--cipria) 0%,transparent 68%);top:-180px;left:-180px;opacity:.8}
 .culla-grid{position:relative;z-index:1;display:grid;grid-template-columns:.92fr 1.08fr;gap:64px;align-items:center}
 .culla-viewer{position:relative;max-width:460px;width:100%;margin:0 auto;--frame-offset:14px}
-.culla-frame-wrap{position:relative;width:calc(100% - var(--frame-offset));margin:var(--frame-offset) 0 0 var(--frame-offset)}
-.culla-cornice{position:absolute;top:calc(-1 * var(--frame-offset));left:calc(-1 * var(--frame-offset));width:100%;height:100%;border:1.5px dashed var(--dorato);border-radius:999px 999px 26px 26px;opacity:.55;pointer-events:none}
+.culla-frame-wrap{position:relative;width:calc(100% - 2*var(--frame-offset));margin:var(--frame-offset) auto 0}
+.culla-cornice{position:absolute;inset:calc(-1 * var(--frame-offset));border:1.5px dashed var(--dorato);border-radius:999px 999px 26px 26px;opacity:.55;pointer-events:none}
 .culla-stage{position:relative;border-radius:999px 999px 26px 26px;overflow:hidden;aspect-ratio:9/13.5;max-height:680px;width:100%;
   background:var(--cipria);box-shadow:var(--ombra);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline-offset:4px}
 .culla-stage:active{cursor:grabbing}
-.culla-stage video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.culla-stage .culla-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.culla-stage video{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .35s}
+.culla-stage.pronto video{opacity:1}
 .culla-badge{position:absolute;top:22px;left:50%;transform:translateX(-50%);z-index:3;background:var(--terra);color:#fdfaf3;
   font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:9px 20px;border-radius:999px;
   box-shadow:0 14px 30px -12px rgba(188,101,68,.8);white-space:nowrap}
@@ -203,7 +208,7 @@ section{padding:110px 0;position:relative}
 .culla-stage.esplorato .culla-hint{opacity:0}
 .culla-progresso{position:absolute;left:22px;right:22px;bottom:22px;height:4px;border-radius:999px;background:rgba(250,246,239,.45);z-index:3;pointer-events:none}
 .culla-progresso i{display:block;height:100%;width:0;border-radius:999px;background:var(--terra)}
-.culla-controlli{display:flex;align-items:center;gap:16px;width:calc(100% - var(--frame-offset));margin:20px 0 0 var(--frame-offset);padding:0 4px}
+.culla-controlli{display:flex;align-items:center;gap:16px;width:calc(100% - 2*var(--frame-offset));margin:20px auto 0;padding:0 4px}
 .culla-play{flex:none;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:var(--salvia-scuro);color:#fdfaf3;
   display:grid;place-items:center;box-shadow:0 14px 30px -14px rgba(63,81,56,.65);transition:transform .35s var(--ease),background .35s}
 .culla-play:hover{transform:translateY(-2px);background:var(--terra)}
@@ -223,9 +228,9 @@ section{padding:110px 0;position:relative}
 .culla-dettagli .segno{flex:none;width:26px;height:26px;border-radius:50%;background:var(--cipria);color:var(--terra);
   display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:1px}
 .culla-prezzo-riga{display:flex;align-items:center;gap:26px;flex-wrap:wrap;border-top:1.5px dashed var(--cipria2);padding-top:26px}
-.culla-prezzo{font-family:"Cormorant Garamond",serif;font-size:56px;font-weight:700;color:var(--salvia-scuro);line-height:1}
-.culla-prezzo small{display:block;font-family:"Mulish",sans-serif;font-size:12px;font-weight:800;color:var(--dorato);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
-.culla-prezzo-nota{font-size:13.5px;color:var(--morbido);max-width:16em}
+.culla-prezzo{font-family:"Cormorant Garamond",serif;font-size:56px;font-weight:700;color:var(--salvia-scuro);line-height:1;display:flex;align-items:baseline;gap:9px;white-space:nowrap;flex:none}
+.culla-prezzo small{font-family:"Mulish",sans-serif;font-size:12px;font-weight:800;color:var(--dorato);letter-spacing:.1em;text-transform:uppercase}
+.culla-prezzo-nota{font-size:13.5px;color:var(--morbido);max-width:16em;flex:1 1 12em}
 @media(max-width:980px){
   .culla-grid{grid-template-columns:1fr;gap:52px}
   .culla-viewer{max-width:420px}
@@ -413,11 +418,12 @@ footer{padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bott
   .culla-testo h2{font-size:clamp(38px,11vw,50px)}
   .culla-testo>p{font-size:16.5px}
   .culla-dettagli li{font-size:15.5px}
-  .culla-prezzo-riga{gap:18px}
+  .culla-prezzo-riga{gap:16px;flex-wrap:nowrap;align-items:center}
+  .culla-prezzo{font-size:42px}
+  .culla-prezzo-nota{font-size:13px}
   .culla-testo .btn{width:100%;justify-content:center;text-align:center}
-  .filtri{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .filtri::-webkit-scrollbar{display:none}
-  .filtro{flex:none}
+  .filtri{flex-wrap:wrap;overflow:visible;justify-content:center;padding:0;gap:7px}
+  .filtro{flex:0 1 auto;padding:10px 16px;font-size:14px}
   .conteggio{margin-bottom:30px}
   .pezzo{padding:10px 10px 16px}
   .pezzo p{font-size:14px}
@@ -505,7 +511,8 @@ footer{padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bott
     <div class="hero-media">
       <div class="hero-frame-wrap">
       <div class="cornice" aria-hidden="true"></div>
-      <div class="arco">
+      <div class="arco" id="heroArco">
+        <img class="hero-fallback" id="heroFallback" alt="" aria-hidden="true">
         <video id="heroVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="media/hero-poster-pancione.jpg" aria-label="Video di una futura mamma con il pancione accanto a una culla artigianale personalizzata">
           <source src="media/hero-loop-web.mp4" type="video/mp4">
         </video>
@@ -561,7 +568,8 @@ footer{padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bott
       <div class="culla-cornice" aria-hidden="true"></div>
       <div class="culla-stage" id="cullaStage" role="group" aria-label="Video trascinabile: dal pancione alla culla in fettuccia personalizzata. Trascina a destra o a sinistra per esplorare il filmato.">
         <span class="culla-badge">★ Pezzo forte</span>
-        <video id="cullaVideo" muted loop playsinline webkit-playsinline preload="auto" poster="media/hero-poster-pancione.jpg"
+        <img class="culla-poster" src="media/culla-poster.jpg" alt="Culla in fettuccia personalizzata con il nome Andrea" loading="lazy" decoding="async">
+        <video id="cullaVideo" muted loop playsinline webkit-playsinline preload="metadata" poster="media/culla-poster.jpg"
                aria-label="Filmato di una futura mamma con il pancione accanto alla culla in fettuccia personalizzata con il nome Andrea">
           <source src="media/hero-loop-web.mp4" type="video/mp4">
         </video>
@@ -834,7 +842,7 @@ var daRivelare=Array.prototype.slice.call(document.querySelectorAll('.rv,.rv-img
 function rivela(el){el.classList.add('in');}
 function controllaReveal(){
   daRivelare=daRivelare.filter(function(el){
-    if(el.getBoundingClientRect().top<window.innerHeight*1.12){rivela(el);return false;}
+    var r=el.getBoundingClientRect();if(r.top<window.innerHeight*1.12||r.bottom<0){rivela(el);return false;}
     return true;
   });
 }
@@ -858,7 +866,7 @@ function onScroll(){
   nav.classList.toggle('scrolled',y>40);
   waFloat.classList.toggle('mostra',y>520);
   if(video&&!riduci&&y<window.innerHeight){
-    video.style.transform='translateY('+(y*0.09)+'px) scale(1.04)';
+    var tr='translateY('+(y*0.09)+'px) scale(1.04)';video.style.transform=tr;var hf=document.getElementById('heroFallback');if(hf)hf.style.transform=tr;
   }
   ticking=false;
 }
@@ -884,6 +892,8 @@ document.querySelectorAll('.mobile-menu a').forEach(function(a){
 /* video hero + culla: autoplay iOS robusto, mai insieme, scrub culla */
 (function(){
   var hero=document.getElementById('heroVideo'),
+      heroArco=document.getElementById('heroArco'),
+      heroFallback=document.getElementById('heroFallback'),
       stage=document.getElementById('cullaStage'),
       cv=document.getElementById('cullaVideo'),
       barra=document.getElementById('cullaBarra'),
@@ -902,13 +912,36 @@ document.querySelectorAll('.mobile-menu a').forEach(function(a){
   prepara(hero);prepara(cv);
 
   var heroRatio=0,cullaRatio=0,cullaPausaManuale=false,trascinando=false,scrubRange=false;
+  /* Fallback animato hero: se iOS (risparmio energetico/batteria bassa) nega
+     l'autoplay, un WebP animato mostra comunque il movimento. Safari iOS 14+
+     supporta il WebP animato; il file si carica solo se serve. */
+  var heroFallbackTimer=null;
+  function mostraFallbackHero(){
+    if(riduci||!hero||!heroArco||!heroFallback)return;
+    if(!hero.paused&&hero.currentTime>0.05)return;
+    if(heroRatio>0&&heroRatio<0.15)return; /* hero fuori vista: non serve */
+    if(!heroFallback.getAttribute('src'))heroFallback.src='media/hero-anim.webp';
+    heroArco.classList.add('fallback-attivo');
+  }
+  function programmaControlloHero(ms){
+    if(riduci||!hero)return;
+    clearTimeout(heroFallbackTimer);
+    heroFallbackTimer=setTimeout(mostraFallbackHero,ms||1200);
+  }
+  if(hero){
+    hero.addEventListener('playing',function(){
+      clearTimeout(heroFallbackTimer);
+      if(heroArco)heroArco.classList.remove('fallback-attivo');
+    });
+    programmaControlloHero(1400);
+  }
   function tentaPlay(v,forza){
     if(!v||(riduci&&!forza)||document.hidden)return;
     prepara(v);
     if(!v.paused)return;
     try{
       var pr=v.play();
-      if(pr&&pr.catch)pr.catch(function(){/* autoplay negato (batteria bassa/risparmio): riproviamo al primo tocco */});
+      if(pr&&pr.catch)pr.catch(function(){/* autoplay negato (batteria bassa/risparmio) */if(v===hero)programmaControlloHero(350);});
     }catch(e){/* mai errori in console per l'autoplay */}
   }
   function aggiornaRiproduzione(){
@@ -934,6 +967,7 @@ document.querySelectorAll('.mobile-menu a').forEach(function(a){
       entries.forEach(function(en){
         if(en.target===hero)heroRatio=en.isIntersecting?en.intersectionRatio:0;
         if(en.target===stage){
+          if(en.isIntersecting&&cv&&cv.readyState===0){try{cv.load();}catch(e){}}
           var eraVisibile=cullaRatio>=0.3;
           cullaRatio=en.isIntersecting?en.intersectionRatio:0;
           if(cullaRatio>=0.3&&!eraVisibile)cullaPausaManuale=false;
@@ -978,6 +1012,9 @@ document.querySelectorAll('.mobile-menu a').forEach(function(a){
     cv.currentTime=Math.min(durata-0.05,Math.max(0,t));
     aggiornaUI();
   }
+  ['canplay','seeked','playing'].forEach(function(ev){
+    cv.addEventListener(ev,function(){if(cv.readyState>=2)stage.classList.add('pronto');});
+  });
   cv.addEventListener('loadedmetadata',function(){
     durata=cv.duration||0;pronto=true;
     /* prima vista: la culla finita, poi parte/esplora */
@@ -991,6 +1028,7 @@ document.querySelectorAll('.mobile-menu a').forEach(function(a){
     play.setAttribute('aria-label',inPlay?'Metti in pausa il video della culla':'Guarda il video della culla');
   }
   play.addEventListener('click',function(){
+    if(cv.readyState===0){try{cv.load();}catch(e){}}
     if(cv.paused){
       cullaPausaManuale=false;
       if(hero&&!hero.paused)hero.pause();
@@ -1013,6 +1051,7 @@ document.querySelectorAll('.mobile-menu a').forEach(function(a){
     if(cullaRatio>=0.3&&!cullaPausaManuale)aggiornaRiproduzione();
   });
   stage.addEventListener('pointerdown',function(e){
+    if(cv.readyState===0){try{cv.load();}catch(err){}}
     if(!pronto)return;
     trascinando=true;startX=e.clientX;startT=cv.currentTime;
     cv.pause();
