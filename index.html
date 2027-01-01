@@ -363,12 +363,12 @@ footer{padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bott
     <div class="hero-media">
       <div class="cornice" aria-hidden="true"></div>
       <div class="arco">
-        <video id="heroVideo" autoplay muted loop playsinline poster="media/chi-siamo-1.jpg" aria-label="Mani di Concy al lavoro sul cucito">
-          <source src="media/hero-loop.mp4" type="video/mp4">
+        <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="media/hero-poster-pancione.jpg" aria-label="Video di una futura mamma con il pancione accanto a una culla artigianale personalizzata">
+          <source src="media/hero-loop-web.mp4" type="video/mp4">
         </video>
       </div>
       <div class="badge-foto">
-        <img src="media/servizio-nascita.jpg" alt="Dettaglio di un lavoro per la nascita">
+        <img src="media/hero-poster.jpg" alt="Fiocco nascita personalizzato con il nome Andrea">
         <div><b>Fiocco nascita personalizzato</b><small>da 35&nbsp;€ · set nascita da 45&nbsp;€</small></div>
       </div>
     </div>
@@ -381,8 +381,8 @@ footer{padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bott
 <section id="chi-sono">
   <div class="wrap chi-grid">
     <div class="chi-foto rv">
-      <img class="principale rv-img" src="media/chi-siamo-1.jpg" alt="Mani al lavoro col cucito artigianale" loading="lazy">
-      <img class="piccola" src="media/servizio-bambini.jpg" alt="Capo per bambini realizzato a mano" loading="lazy">
+      <img class="principale rv-img" src="media/chi-siamo-2.jpg" alt="Fiori in stoffa cuciti a mano con volti ricamati" loading="lazy">
+      <img class="piccola" src="media/chi-siamo-3-web.jpg" alt="Tulipani bianchi in stoffa realizzati a mano" loading="lazy">
     </div>
     <div class="chi-testo">
       <span class="occhiello rv">Chi sono</span>
@@ -494,7 +494,7 @@ footer{padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bott
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitolo">
   <button class="lb-chiudi" id="lbChiudi" aria-label="Chiudi la scheda">✕</button>
   <div class="lb-card">
-    <img id="lbImg" src="media/lavoro-1.jpg" alt="">
+    <img id="lbImg" alt="">
     <div class="lb-corpo">
       <span class="occhiello" id="lbCat"></span>
       <h3 id="lbTitolo"></h3>
@@ -523,19 +523,19 @@ var riduci=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 })();
 
 var servizi=[
- {n:'01 · Su misura',titolo:'Abiti e capi per bambini',img:'media/servizio-bambini.jpg',alt:'Capo per bambini cucito a mano',
+ {n:'01 · Su misura',titolo:'Abiti e capi per bambini',img:'media/servizio-nascita.jpg',alt:'Asciugamano giallo per bambini con musetto di orsetto ricamato',
   desc:'Su misura per cerimonie e ogni giorno, nelle misure del tuo bambino: scegliamo insieme tessuti, colori e ricami.',
   prezzi:[['Abiti e capi','35 €'],['Cerimonia','60 €']],tempo:'2–3 settimane'},
- {n:'02 · Personalizzati',titolo:'Corredini e nascita',img:'media/servizio-nascita.jpg',alt:'Corredino nascita personalizzato',
+ {n:'02 · Personalizzati',titolo:'Corredini e nascita',img:'media/chi-siamo-1.jpg',alt:'Tovaglietta per la nascita con giraffa ricamata',
   desc:'Set nascita, fiocchi e dettagli personalizzati per i primi giorni: il nome ricamato rende ogni pezzo un ricordo.',
   prezzi:[['Set nascita','45 €'],['Fiocco nascita personalizzato','35 €']],tempo:'2–3 settimane'},
- {n:'03 · Comfort',titolo:'Premaman & Maternità',img:'media/servizio-premaman.jpg',alt:'Capo premaman artigianale',
+ {n:'03 · Comfort',titolo:'Premaman & Maternità',img:'media/servizio-premaman.jpg',alt:'Culla in fettuccia con orsacchiotto, per la maternità',
   desc:'Capi comodi e femminili per la gravidanza e l’allattamento, pensati per accompagnarti con dolcezza.',
   prezzi:[['Capi premaman','60 €'],['Abito cerimonia','120 €']],tempo:'2–3 settimane'},
- {n:'04 · Cerimonie',titolo:'Bomboniere & Ricordi',img:'media/servizio-bomboniere.jpg',alt:'Bomboniere fatte a mano',
+ {n:'04 · Cerimonie',titolo:'Bomboniere & Ricordi',img:'media/servizio-bambini.jpg',alt:'Gnomo artigianale per laurea, bomboniera fatta a mano',
   desc:'Bomboniere e ricordini fatti a mano per nascite, battesimi, lauree ed eventi speciali, anche in quantità.',
   prezzi:[['Bomboniere, a pezzo','3,50 €'],['Personalizzate','5 €']],tempo:'3–4 settimane · prenota 4–6 settimane prima'},
- {n:'05 · Cura del capo',titolo:'Riparazioni & Modifiche',img:'media/servizio-riparazioni.jpg',alt:'Riparazione sartoriale a mano',
+ {n:'05 · Cura del capo',titolo:'Riparazioni & Modifiche',img:'media/riparazioni-tessuti.jpg',alt:'Tessuti e asciugamani piegati con cura, pronti per essere recuperati',
   desc:'Orli, aggiustamenti e recupero dei capi a cui tieni: ridiamo vita a ciò che ami, punto dopo punto.',
   prezzi:[['Orli','6 €'],['Modifiche','10 €']],tempo:'3–7 giorni'}
 ];
@@ -558,9 +558,9 @@ var lavori=[
  {cat:'bomboniere',catNome:'Bomboniere',titolo:'Coppia di gnomi',desc:'Bomboniere artigianali, in coppia',prezzo:'da 15 € la coppia',img:'media/lavoro-2.jpg',alt:'Coppia di gnomi fatti a mano'},
  {cat:'bambini',catNome:'Bambini',titolo:'Peluche arancione',desc:'Peluche artigianale, morbido e unico',prezzo:'da 25 €',img:'media/lavoro-3.jpg',alt:'Peluche arancione fatto a mano'},
  {cat:'casa',catNome:'Casa',titolo:'Presine da cucina',desc:'Accessorio per cucina in stoffa',prezzo:'coppia da 10 €',img:'media/lavoro-4.jpg',alt:'Presine da cucina in stoffa'},
- {cat:'nascita',catNome:'Nascita',titolo:'Culla in fettuccia',desc:'Realizzata interamente a mano',prezzo:'da 60 €',img:'media/servizio-premaman.jpg',alt:'Culla in fettuccia artigianale'},
+ {cat:'nascita',catNome:'Nascita',titolo:'Culla in fettuccia',desc:'Realizzata interamente a mano',prezzo:'da 60 €',img:'media/culla-andrea.jpg',alt:'Culla in fettuccia personalizzata con il nome Andrea'},
  {cat:'bomboniere',catNome:'Bomboniere',titolo:'Portachiavi colorati',desc:'Intrecciati a mano, tanti colori',prezzo:'da 6 €',img:'media/servizio-riparazioni.jpg',alt:'Portachiavi colorati intrecciati a mano'},
- {cat:'casa',catNome:'Casa',titolo:'Tulipani in stoffa',desc:'Mazzo decorativo che non appassisce',prezzo:'da 18 €',img:'media/lavoro-5.jpg',alt:'Tulipani in stoffa decorativi'},
+ {cat:'casa',catNome:'Casa',titolo:'Tulipani in stoffa',desc:'Mazzo decorativo che non appassisce',prezzo:'da 18 €',img:'media/lavoro-5-web.jpg',alt:'Tulipani in stoffa decorativi'},
  {cat:'bomboniere',catNome:'Bomboniere',titolo:'Quadretto laurea',desc:'Per eventi speciali e ricordi',prezzo:'da 20 €',img:'media/servizio-bomboniere.jpg',alt:'Quadretto laurea fatto a mano'}
 ];
 var grid=document.getElementById('galleriaGrid');
