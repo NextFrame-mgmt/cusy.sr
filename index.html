@@ -478,11 +478,11 @@ footer{padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bott
 .befana-box .occhiello{color:var(--cipria2)}
 .befana-box h2{color:#fff8ec;margin:8px 0 10px}
 .befana-box p{max-width:560px;color:#efe6d2}
-.befana-foto{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.befana-foto{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:24px 0}
 .befana-foto img{width:100%;height:280px;object-fit:cover;border-radius:18px;border:2px dashed rgba(247,241,227,.55)}
 .befana-riga{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 .befana-prezzo{font-family:"Cormorant Garamond",serif;font-size:34px;color:#fff8ec}
-@media(max-width:640px){.befana-box{padding:24px 20px}.befana-foto{grid-template-columns:repeat(3,1fr);gap:8px}.befana-foto img{height:150px;border-radius:12px}}
+@media(max-width:640px){.befana-box{padding:24px 20px}.befana-foto{gap:8px}.befana-foto img{height:190px;border-radius:12px}}
 </style>
 <noscript><style>.rv,.hero p.lead,.hero-cta,.hero-note,.hero-media{opacity:1!important;transform:none!important}.hero h1 .riga>span{transform:none!important}.rv-img{clip-path:none!important}</style></noscript>
 </head>
@@ -549,9 +549,8 @@ footer{padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bott
 <h2>Calze della Befana <em>personalizzate</em></h2>
 <p>Non è una calza comprata in serie: è un ricordo che resta anno dopo anno, con il nome del tuo bambino cucito a mano. Le faccio solo su prenotazione e i posti sono limitati, perché ogni calza richiede tempo e cura.</p>
 <div class="befana-foto">
-<img src="media/befana-1-web.jpg" alt="Calza della Befana viola personalizzata con il nome Vittoria" loading="lazy" decoding="async">
-<img src="media/befana-2-web.jpg" alt="Calza della Befana verde personalizzata con il nome Virginia" loading="lazy" decoding="async">
-<img src="media/befana-5-web.jpg" alt="Calza della Befana rossa con renna, personalizzata con il nome Mattia" loading="lazy" decoding="async">
+<img src="media/befana-1-studio-web.jpg" alt="Calza della Befana viola personalizzata con il nome Vittoria" loading="lazy" decoding="async">
+<img src="media/befana-2-studio-web.jpg" alt="Calza della Befana verde personalizzata con il nome Virginia" loading="lazy" decoding="async">
 </div>
 <div class="befana-riga"><span class="befana-prezzo">da 20&nbsp;€</span>
 <a class="btn" target="_blank" rel="noopener" href="https://wa.me/393335413189?text=Ciao%20Concy!%20Vorrei%20prenotare%20una%20calza%20della%20Befana%20personalizzata."><span>Prenota la tua su WhatsApp</span></a></div>
@@ -782,19 +781,17 @@ document.getElementById('serviziGrid').innerHTML=servizi.map(function(s,i){
 }).join('');
 
 var lavori=[
- {cat:'nascita',catNome:'Nascita',titolo:'Fiocco nascita personalizzato',desc:'Nome realizzato a mano, colori a scelta',prezzo:'da 35 €',img:'media/hero-poster.jpg',alt:'Fiocco nascita personalizzato con il nome Andrea realizzato a mano'},
+ {cat:'nascita',catNome:'Nascita',titolo:'Fiocco nascita personalizzato',desc:'Nome realizzato a mano, colori a scelta',prezzo:'da 35 €',img:'media/fiocco-studio-web.jpg',alt:'Fiocco nascita personalizzato con il nome Andrea realizzato a mano'},
  {cat:'casa',catNome:'Casa',titolo:'Gufo fermaporta',desc:'Fermaporta in stoffa, cucito a mano',prezzo:'da 18 €',img:'media/lavoro-1.jpg',alt:'Gufo fermaporta in stoffa'},
- {cat:'bomboniere',catNome:'Bomboniere',titolo:'Coppia di gnomi',desc:'Bomboniere artigianali, in coppia',prezzo:'da 15 € la coppia',img:'media/lavoro-2.jpg',alt:'Coppia di gnomi fatti a mano'},
+ {cat:'bambini',catNome:'Bambini',titolo:'Fatine portafortuna',desc:'Fatine fatte a mano, in coppia',prezzo:'coppia da 18 €',img:'media/lavoro-2.jpg',alt:'Fatine portafortuna fatte a mano'},
  {cat:'bambini',catNome:'Bambini',titolo:'Peluche arancione',desc:'Peluche artigianale, morbido e unico',prezzo:'da 25 €',img:'media/lavoro-3.jpg',alt:'Peluche arancione fatto a mano'},
- {cat:'casa',catNome:'Casa',titolo:'Presine da cucina',desc:'Accessorio per cucina in stoffa',prezzo:'coppia da 10 €',img:'media/lavoro-4.jpg',alt:'Presine da cucina in stoffa'},
+ {cat:'casa',catNome:'Casa',titolo:'Guanto da forno per due',desc:'Pratico, elegante e creativo per la cucina',prezzo:'da 15 €',img:'media/lavoro-4.jpg',alt:'Guanto da forno doppio in stoffa azzurra'},
  {cat:'bomboniere',catNome:'Bomboniere',titolo:'Portachiavi colorati',desc:'Intrecciati a mano, tanti colori',prezzo:'da 6 €',img:'media/servizio-riparazioni.jpg',alt:'Portachiavi colorati intrecciati a mano'},
  {cat:'casa',catNome:'Casa',titolo:'Tulipani in stoffa',desc:'Mazzo decorativo che non appassisce',prezzo:'da 18 €',img:'media/lavoro-5-web.jpg',alt:'Tulipani in stoffa decorativi'},
  {cat:'bomboniere',catNome:'Bomboniere',titolo:'Quadretto laurea',desc:'Per eventi speciali e ricordi',prezzo:'da 20 €',img:'media/servizio-bomboniere.jpg',alt:'Quadretto laurea fatto a mano'},
  {cat:'nascita',catNome:'Nascita',titolo:'Bambolina su cerchio',desc:'Fiocco nascita o decorazione cameretta, nome e colori a scelta',prezzo:'da 25 €',img:'media/bambolina-web.jpg',alt:'Bambolina fatta a mano su cerchio decorativo'},
  {cat:'nascita',catNome:'Nascita',titolo:'Cicogna fiocco nascita',desc:'Azzurro o rosa, con tutù in tulle',prezzo:'da 30 €',img:'media/cicogna-web.jpg',alt:'Cicogne fiocco nascita azzurra e rosa con tutù in tulle'},
- {cat:'bambini',catNome:'Bambini',titolo:'Gatto di pezza',desc:'Pupazzo cucito a mano, su ordinazione',prezzo:'da 20 €',img:'media/gatto-web.jpg',alt:'Gatto di pezza cucito a mano'},
- {cat:'casa',catNome:'Casa',titolo:'Guanto da forno per due',desc:'Pratico, elegante e creativo per la cucina',prezzo:'da 15 €',img:'media/guanto-web.jpg',alt:'Guanto da forno doppio in stoffa azzurra'},
- {cat:'bambini',catNome:'Bambini',titolo:'Fatine portafortuna',desc:'Fatine fatte a mano, in coppia',prezzo:'coppia da 18 €',img:'media/fatine-web.jpg',alt:'Fatine portafortuna fatte a mano'},
+ {cat:'bambini',catNome:'Bambini',titolo:'Gatto di pezza',desc:'Pupazzo cucito a mano, su ordinazione',prezzo:'da 20 €',img:'media/gatto-studio-web.jpg',alt:'Gatto di pezza cucito a mano'},
  {cat:'casa',catNome:'Casa',titolo:'Gallina fermaporta',desc:'Simpatica e di arredo, cucita a mano',prezzo:'da 18 €',img:'media/gallina-web.jpg',alt:'Gallina fermaporta cucita a mano'},
  {cat:'casa',catNome:'Casa',titolo:'Mazzo di fiori in stoffa',desc:'Un mazzo che dura in eterno',prezzo:'da 18 €',img:'media/mazzo-web.jpg',alt:'Mazzo di fiori in stoffa rosa e viola'},
  {cat:'bambini',catNome:'Bambini',titolo:'Margherita sorridente',desc:'Fiore in stoffa, anche in altri colori',prezzo:'da 15 €',img:'media/margherita-web.jpg',alt:'Margherita in stoffa rosa fatta a mano'}
