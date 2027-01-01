@@ -176,6 +176,58 @@ section{padding:110px 0;position:relative}
 .nota-prezzi{margin-top:30px;text-align:center;color:var(--morbido);font-size:14.5px}
 .nota-prezzi b{color:var(--inchiostro)}
 
+
+/* culla protagonista */
+#culla{background:linear-gradient(180deg,#faf6ef,#f3e7d8 55%,#faf6ef);overflow:hidden}
+#culla::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,var(--cipria) 0%,transparent 68%);top:-180px;left:-180px;opacity:.8}
+.culla-grid{position:relative;z-index:1;display:grid;grid-template-columns:.92fr 1.08fr;gap:64px;align-items:center}
+.culla-viewer{position:relative;max-width:460px;width:100%;margin:0 auto}
+.culla-cornice{position:absolute;top:-16px;left:-16px;width:100%;height:100%;border:1.5px dashed var(--dorato);border-radius:999px 999px 26px 26px;opacity:.55;pointer-events:none}
+.culla-stage{position:relative;border-radius:999px 999px 26px 26px;overflow:hidden;aspect-ratio:9/13.5;max-height:680px;width:100%;
+  background:var(--cipria);box-shadow:var(--ombra);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline-offset:4px}
+.culla-stage:active{cursor:grabbing}
+.culla-stage video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.culla-badge{position:absolute;top:22px;left:50%;transform:translateX(-50%);z-index:3;background:var(--terra);color:#fdfaf3;
+  font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:9px 20px;border-radius:999px;
+  box-shadow:0 14px 30px -12px rgba(188,101,68,.8);white-space:nowrap}
+.culla-hint{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:10px;
+  background:rgba(46,38,32,.72);color:#fdfaf3;font-weight:800;font-size:13.5px;padding:10px 18px;border-radius:999px;
+  backdrop-filter:blur(6px);pointer-events:none;white-space:nowrap;transition:opacity .4s}
+.culla-hint .frecce{display:inline-flex;gap:2px;animation:trascina 1.8s var(--ease) infinite}
+@keyframes trascina{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+.culla-stage.esplorato .culla-hint{opacity:0}
+.culla-progresso{position:absolute;left:22px;right:22px;bottom:22px;height:4px;border-radius:999px;background:rgba(250,246,239,.45);z-index:3;pointer-events:none}
+.culla-progresso i{display:block;height:100%;width:0;border-radius:999px;background:var(--terra)}
+.culla-controlli{display:flex;align-items:center;gap:16px;margin-top:22px}
+.culla-play{flex:none;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:var(--salvia-scuro);color:#fdfaf3;
+  display:grid;place-items:center;box-shadow:0 14px 30px -14px rgba(63,81,56,.65);transition:transform .35s var(--ease),background .35s}
+.culla-play:hover{transform:translateY(-2px);background:var(--terra)}
+.culla-play svg{width:20px;height:20px}
+.culla-range{flex:1;appearance:none;-webkit-appearance:none;height:4px;border-radius:999px;background:var(--cipria2);cursor:pointer}
+.culla-range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--terra);border:3px solid #fdfaf3;box-shadow:0 6px 16px -6px rgba(62,45,28,.6)}
+.culla-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--terra);border:3px solid #fdfaf3;box-shadow:0 6px 16px -6px rgba(62,45,28,.6)}
+.culla-testo h2{font-size:clamp(40px,5.4vw,62px);margin:16px 0 18px}
+.culla-testo h2 em{font-style:italic;color:var(--salvia);font-weight:500}
+.culla-testo>p{color:var(--morbido);font-size:17px;margin-bottom:16px;max-width:36em}
+.culla-testo>p b{color:var(--inchiostro)}
+.culla-dettagli{display:grid;gap:12px;margin:26px 0 30px}
+.culla-dettagli li{list-style:none;display:flex;gap:12px;align-items:flex-start;color:var(--morbido);font-size:15.5px}
+.culla-dettagli li b{color:var(--inchiostro)}
+.culla-dettagli .segno{flex:none;width:26px;height:26px;border-radius:50%;background:var(--cipria);color:var(--terra);
+  display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:1px}
+.culla-prezzo-riga{display:flex;align-items:center;gap:26px;flex-wrap:wrap;border-top:1.5px dashed var(--cipria2);padding-top:26px}
+.culla-prezzo{font-family:"Cormorant Garamond",serif;font-size:56px;font-weight:700;color:var(--salvia-scuro);line-height:1}
+.culla-prezzo small{display:block;font-family:"Mulish",sans-serif;font-size:12px;font-weight:800;color:var(--dorato);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.culla-prezzo-nota{font-size:13.5px;color:var(--morbido);max-width:16em}
+@media(max-width:980px){
+  .culla-grid{grid-template-columns:1fr;gap:52px}
+  .culla-viewer{max-width:420px}
+}
+@media(max-width:560px){
+  .culla-stage{aspect-ratio:9/14.5}
+  .culla-prezzo{font-size:48px}
+}
+
 /* galleria */
 .filtri{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .filtro{border:1.5px solid var(--cipria2);background:transparent;font:inherit;font-weight:800;font-size:14.5px;
@@ -326,7 +378,7 @@ footer{padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bott
   <div class="wrap nav-in">
     <a class="logo" href="#top" aria-label="CUSY, torna su">CUSY<i>.</i></a>
     <div class="nav-links">
-      <a href="#chi-sono">Chi sono</a><a href="#servizi">Servizi e prezzi</a><a href="#galleria">Galleria</a>
+      <a href="#chi-sono">Chi sono</a><a href="#servizi">Servizi e prezzi</a><a href="#culla">La culla</a><a href="#galleria">Galleria</a>
       <a href="#come-ordinare">Come ordinare</a><a href="#faq">Domande</a><a href="#contatti">Contatti</a>
     </div>
     <a class="btn nav-cta" target="_blank" rel="noopener" href="https://wa.me/393335413189?text=Ciao%20Concy!%20Vorrei%20informazioni%20su%20un%20lavoro%20su%20misura."><span>Scrivimi su WhatsApp</span></a>
@@ -334,7 +386,7 @@ footer{padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bott
   </div>
 </nav>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#chi-sono">Chi sono</a><a href="#servizi">Servizi e prezzi</a><a href="#galleria">Galleria</a>
+  <a href="#chi-sono">Chi sono</a><a href="#servizi">Servizi e prezzi</a><a href="#culla">La culla</a><a href="#galleria">Galleria</a>
   <a href="#come-ordinare">Come ordinare</a><a href="#faq">Domande frequenti</a><a href="#contatti">Contatti</a>
 </div>
 
@@ -409,6 +461,49 @@ footer{padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bott
   </div>
 </section>
 
+
+<section id="culla">
+  <div class="wrap culla-grid">
+    <div class="culla-viewer rv">
+      <div class="culla-cornice" aria-hidden="true"></div>
+      <div class="culla-stage" id="cullaStage" role="group" aria-label="Video trascinabile: dal pancione alla culla in fettuccia personalizzata. Trascina a destra o a sinistra per esplorare il filmato.">
+        <span class="culla-badge">★ Pezzo forte</span>
+        <video id="cullaVideo" muted loop playsinline preload="auto" poster="media/hero-poster-pancione.jpg"
+               aria-label="Filmato di una futura mamma con il pancione accanto alla culla in fettuccia personalizzata con il nome Andrea">
+          <source src="media/hero-loop-web.mp4" type="video/mp4">
+        </video>
+        <span class="culla-hint" aria-hidden="true"><span class="frecce">← →</span>Trascina per esplorare</span>
+        <span class="culla-progresso" aria-hidden="true"><i id="cullaBarra"></i></span>
+      </div>
+      <div class="culla-controlli">
+        <button class="culla-play" id="cullaPlay" type="button" aria-label="Guarda il video della culla" aria-pressed="false">
+          <svg id="cullaPlayIcona" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </button>
+        <input class="culla-range" id="cullaRange" type="range" min="0" max="1000" value="0" step="1"
+               aria-label="Scorri il video della culla, dal pancione alla culla finita">
+      </div>
+    </div>
+    <div class="culla-testo">
+      <span class="occhiello rv">Il pezzo forte</span>
+      <h2 class="rv" style="--d:.08s">La culla in fettuccia,<br><em>il primo abbraccio</em></h2>
+      <p class="rv" style="--d:.16s">È il lavoro di cui vado più fiera: una culla intrecciata <b>interamente a mano</b>, punto dopo punto, pensata per accogliere i primi sonni del tuo bambino e diventare un ricordo di famiglia.</p>
+      <p class="rv" style="--d:.24s">Trascina il filmato: dal pancione alla culla finita, con il nome ricamato sul davanti. Ogni culla nasce <b>su ordinazione</b>, nei colori della cameretta.</p>
+      <ul class="culla-dettagli rv" style="--d:.32s">
+        <li><span class="segno">✂</span><span><b>Nome ricamato a mano</b> sul davanti, come «Andrea» nel filmato</span></li>
+        <li><span class="segno">✂</span><span><b>Colori a scelta</b>: fettuccia e dettagli abbinati al corredino</span></li>
+        <li><span class="segno">✂</span><span><b>Pezzo unico</b>, realizzato uno alla volta su misura per te</span></li>
+      </ul>
+      <div class="culla-prezzo-riga rv" style="--d:.4s">
+        <div class="culla-prezzo"><small>da</small>60&nbsp;€</div>
+        <p class="culla-prezzo-nota">Prezzo indicativo: il preventivo esatto dipende da misure e dettagli. Sopra i 50&nbsp;€ la <b>spedizione è gratuita</b>.</p>
+      </div>
+      <p class="rv" style="--d:.48s;margin-top:28px">
+        <a class="btn" target="_blank" rel="noopener" href="https://wa.me/393335413189?text=Ciao%20Concy!%20Vorrei%20informazioni%20sulla%20culla%20in%20fettuccia%20personalizzata%20(da%2060%20%E2%82%AC)."><span>Chiedi la tua culla su WhatsApp</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
 <section id="galleria">
   <div class="wrap">
     <div class="testata centro rv">
@@ -419,7 +514,6 @@ footer{padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bott
     <div class="filtri rv" role="group" aria-label="Filtra la galleria per categoria">
       <button class="filtro attivo" data-filtro="tutti" aria-pressed="true">Tutti</button>
       <button class="filtro" data-filtro="bambini" aria-pressed="false">Bambini</button>
-      <button class="filtro" data-filtro="nascita" aria-pressed="false">Nascita</button>
       <button class="filtro" data-filtro="bomboniere" aria-pressed="false">Bomboniere</button>
       <button class="filtro" data-filtro="casa" aria-pressed="false">Casa</button>
     </div>
@@ -558,7 +652,6 @@ var lavori=[
  {cat:'bomboniere',catNome:'Bomboniere',titolo:'Coppia di gnomi',desc:'Bomboniere artigianali, in coppia',prezzo:'da 15 € la coppia',img:'media/lavoro-2.jpg',alt:'Coppia di gnomi fatti a mano'},
  {cat:'bambini',catNome:'Bambini',titolo:'Peluche arancione',desc:'Peluche artigianale, morbido e unico',prezzo:'da 25 €',img:'media/lavoro-3.jpg',alt:'Peluche arancione fatto a mano'},
  {cat:'casa',catNome:'Casa',titolo:'Presine da cucina',desc:'Accessorio per cucina in stoffa',prezzo:'coppia da 10 €',img:'media/lavoro-4.jpg',alt:'Presine da cucina in stoffa'},
- {cat:'nascita',catNome:'Nascita',titolo:'Culla in fettuccia',desc:'Realizzata interamente a mano',prezzo:'da 60 €',img:'media/culla-andrea.jpg',alt:'Culla in fettuccia personalizzata con il nome Andrea'},
  {cat:'bomboniere',catNome:'Bomboniere',titolo:'Portachiavi colorati',desc:'Intrecciati a mano, tanti colori',prezzo:'da 6 €',img:'media/servizio-riparazioni.jpg',alt:'Portachiavi colorati intrecciati a mano'},
  {cat:'casa',catNome:'Casa',titolo:'Tulipani in stoffa',desc:'Mazzo decorativo che non appassisce',prezzo:'da 18 €',img:'media/lavoro-5-web.jpg',alt:'Tulipani in stoffa decorativi'},
  {cat:'bomboniere',catNome:'Bomboniere',titolo:'Quadretto laurea',desc:'Per eventi speciali e ricordi',prezzo:'da 20 €',img:'media/servizio-bomboniere.jpg',alt:'Quadretto laurea fatto a mano'}
@@ -694,6 +787,76 @@ document.querySelectorAll('.mobile-menu a').forEach(function(a){
     burger.setAttribute('aria-expanded','false');
   });
 });
+
+/* culla: visualizzatore trascinabile (scrub sul video) */
+(function(){
+  var stage=document.getElementById('cullaStage'),
+      cv=document.getElementById('cullaVideo'),
+      barra=document.getElementById('cullaBarra'),
+      range=document.getElementById('cullaRange'),
+      play=document.getElementById('cullaPlay'),
+      icona=document.getElementById('cullaPlayIcona');
+  if(!stage||!cv)return;
+  var durata=0,pronto=false,trascinando=false,startX=0,startT=0,eraInPlay=false;
+  var ICONA_PLAY='M8 5.5v13l11-6.5z',ICONA_PAUSA='M7 5h3.6v14H7zM13.4 5H17v14h-3.6z';
+  function aggiornaUI(){
+    if(!durata)return;
+    var f=Math.min(1,Math.max(0,cv.currentTime/durata));
+    barra.style.width=(f*100)+'%';
+    if(document.activeElement!==range)range.value=Math.round(f*1000);
+  }
+  function vaiA(t){
+    if(!durata)return;
+    cv.currentTime=Math.min(durata-0.05,Math.max(0,t));
+    aggiornaUI();
+  }
+  cv.addEventListener('loadedmetadata',function(){
+    durata=cv.duration||0;pronto=true;
+    /* prima vista: la culla finita, poi si esplora trascinando */
+    vaiA(durata*0.55);
+  });
+  cv.addEventListener('timeupdate',aggiornaUI);
+  function impostaPlay(inPlay){
+    icona.innerHTML='<path d="'+(inPlay?ICONA_PAUSA:ICONA_PLAY)+'"/>';
+    play.setAttribute('aria-pressed',inPlay?'true':'false');
+    play.setAttribute('aria-label',inPlay?'Metti in pausa il video della culla':'Guarda il video della culla');
+  }
+  play.addEventListener('click',function(){
+    if(cv.paused){
+      var hero=document.getElementById('heroVideo');
+      if(hero&&!hero.paused)hero.pause();
+      cv.play();impostaPlay(true);stage.classList.add('esplorato');
+    }else{
+      cv.pause();impostaPlay(false);
+    }
+  });
+  cv.addEventListener('pause',function(){impostaPlay(false);});
+  cv.addEventListener('play',function(){impostaPlay(true);});
+  range.addEventListener('input',function(){
+    if(!pronto)return;
+    cv.pause();impostaPlay(false);stage.classList.add('esplorato');
+    vaiA(durata*(range.value/1000));
+  });
+  stage.addEventListener('pointerdown',function(e){
+    if(!pronto)return;
+    trascinando=true;startX=e.clientX;startT=cv.currentTime;eraInPlay=!cv.paused;
+    cv.pause();impostaPlay(false);
+    stage.setPointerCapture(e.pointerId);
+    stage.classList.add('esplorato');
+  });
+  stage.addEventListener('pointermove',function(e){
+    if(!trascinando)return;
+    var larghezza=stage.getBoundingClientRect().width||1;
+    vaiA(startT+((e.clientX-startX)/larghezza)*durata);
+  });
+  function fineTrascino(){
+    if(!trascinando)return;
+    trascinando=false;
+    /* resta in pausa sul fotogramma scelto: niente ripartenze a sorpresa */
+  }
+  stage.addEventListener('pointerup',fineTrascino);
+  stage.addEventListener('pointercancel',fineTrascino);
+})();
 </script>
 </body>
 </html>
