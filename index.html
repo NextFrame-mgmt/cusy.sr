@@ -478,11 +478,15 @@ footer{padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bott
 .befana-box .occhiello{color:var(--cipria2)}
 .befana-box h2{color:#fff8ec;margin:8px 0 10px}
 .befana-box p{max-width:560px;color:#efe6d2}
-.befana-foto{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:24px 0}
+.befana-foto{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
 .befana-foto img{width:100%;height:280px;object-fit:cover;border-radius:18px;border:2px dashed rgba(247,241,227,.55)}
 .befana-riga{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 .befana-prezzo{font-family:"Cormorant Garamond",serif;font-size:34px;color:#fff8ec}
 @media(max-width:640px){.befana-box{padding:24px 20px}.befana-foto{gap:8px}.befana-foto img{height:190px;border-radius:12px}}
+.lb-foto-wrap{position:relative}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(61,74,58,.85);color:#fff;font-size:26px;cursor:pointer;display:none}
+.lb-prev{left:10px}.lb-next{right:10px}
+.lb-count{position:absolute;bottom:10px;right:12px;background:rgba(61,74,58,.85);color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;display:none}
 </style>
 <noscript><style>.rv,.hero p.lead,.hero-cta,.hero-note,.hero-media{opacity:1!important;transform:none!important}.hero h1 .riga>span{transform:none!important}.rv-img{clip-path:none!important}</style></noscript>
 </head>
@@ -551,6 +555,7 @@ footer{padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bott
 <div class="befana-foto">
 <img src="media/befana-1-studio-web.jpg" alt="Calza della Befana viola personalizzata con il nome Vittoria" loading="lazy" decoding="async">
 <img src="media/befana-2-studio-web.jpg" alt="Calza della Befana verde personalizzata con il nome Virginia" loading="lazy" decoding="async">
+<img src="media/befana-3-studio-web.jpg" alt="Calza della Befana marrone con iniziale e dolcetti cuciti a mano" loading="lazy" decoding="async">
 </div>
 <div class="befana-riga"><span class="befana-prezzo">da 20&nbsp;€</span>
 <a class="btn" target="_blank" rel="noopener" href="https://wa.me/393335413189?text=Ciao%20Concy!%20Vorrei%20prenotare%20una%20calza%20della%20Befana%20personalizzata."><span>Prenota la tua su WhatsApp</span></a></div>
@@ -721,7 +726,7 @@ footer{padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bott
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitolo">
   <button class="lb-chiudi" id="lbChiudi" aria-label="Chiudi la scheda">✕</button>
   <div class="lb-card">
-    <img id="lbImg" alt="">
+    <div class="lb-foto-wrap"><img id="lbImg" alt=""><button class="lb-nav lb-prev" id="lbPrev" aria-label="Foto precedente">‹</button><button class="lb-nav lb-next" id="lbNext" aria-label="Foto successiva">›</button><span class="lb-count" id="lbCount"></span></div>
     <div class="lb-corpo">
       <span class="occhiello" id="lbCat"></span>
       <h3 id="lbTitolo"></h3>
@@ -786,15 +791,21 @@ var lavori=[
  {cat:'bambini',catNome:'Bambini',titolo:'Fatine portafortuna',desc:'Fatine fatte a mano, in coppia',prezzo:'coppia da 18 €',img:'media/lavoro-2.jpg',alt:'Fatine portafortuna fatte a mano'},
  {cat:'bambini',catNome:'Bambini',titolo:'Peluche arancione',desc:'Peluche artigianale, morbido e unico',prezzo:'da 25 €',img:'media/lavoro-3.jpg',alt:'Peluche arancione fatto a mano'},
  {cat:'casa',catNome:'Casa',titolo:'Guanto da forno per due',desc:'Pratico, elegante e creativo per la cucina',prezzo:'da 15 €',img:'media/lavoro-4.jpg',alt:'Guanto da forno doppio in stoffa azzurra'},
- {cat:'bomboniere',catNome:'Bomboniere',titolo:'Portachiavi colorati',desc:'Intrecciati a mano, tanti colori',prezzo:'da 6 €',img:'media/servizio-riparazioni.jpg',alt:'Portachiavi colorati intrecciati a mano'},
+ {cat:'bomboniere',catNome:'Bomboniere',titolo:'Portachiavi colorati',desc:'Intrecciati a mano, tanti colori e modelli, anche per laurea',prezzo:'da 6 €',img:'media/servizio-riparazioni.jpg',imgs:['media/servizio-riparazioni.jpg','media/portachiavi-laurea-studio-web.jpg'],alt:'Portachiavi colorati intrecciati a mano'},
  {cat:'casa',catNome:'Casa',titolo:'Tulipani in stoffa',desc:'Mazzo decorativo che non appassisce',prezzo:'da 18 €',img:'media/lavoro-5-web.jpg',alt:'Tulipani in stoffa decorativi'},
  {cat:'bomboniere',catNome:'Bomboniere',titolo:'Quadretto laurea',desc:'Per eventi speciali e ricordi',prezzo:'da 20 €',img:'media/servizio-bomboniere.jpg',alt:'Quadretto laurea fatto a mano'},
- {cat:'nascita',catNome:'Nascita',titolo:'Bambolina su cerchio',desc:'Fiocco nascita o decorazione cameretta, nome e colori a scelta',prezzo:'da 25 €',img:'media/bambolina-web.jpg',alt:'Bambolina fatta a mano su cerchio decorativo'},
+ {cat:'nascita',catNome:'Nascita',titolo:'Bambolina su cerchio',desc:'Fiocco nascita o decorazione cameretta, nome e colori a scelta',prezzo:'da 25 €',img:'media/bambolina-web.jpg',imgs:['media/bambolina-web.jpg','media/bambolina-close-web.jpg'],alt:'Bambolina fatta a mano su cerchio decorativo'},
  {cat:'nascita',catNome:'Nascita',titolo:'Cicogna fiocco nascita',desc:'Azzurro o rosa, con tutù in tulle',prezzo:'da 30 €',img:'media/cicogna-web.jpg',alt:'Cicogne fiocco nascita azzurra e rosa con tutù in tulle'},
  {cat:'bambini',catNome:'Bambini',titolo:'Gatto di pezza',desc:'Pupazzo cucito a mano, su ordinazione',prezzo:'da 20 €',img:'media/gatto-studio-web.jpg',alt:'Gatto di pezza cucito a mano'},
  {cat:'casa',catNome:'Casa',titolo:'Gallina fermaporta',desc:'Simpatica e di arredo, cucita a mano',prezzo:'da 18 €',img:'media/gallina-web.jpg',alt:'Gallina fermaporta cucita a mano'},
  {cat:'casa',catNome:'Casa',titolo:'Mazzo di fiori in stoffa',desc:'Un mazzo che dura in eterno',prezzo:'da 18 €',img:'media/mazzo-web.jpg',alt:'Mazzo di fiori in stoffa rosa e viola'},
- {cat:'bambini',catNome:'Bambini',titolo:'Margherita sorridente',desc:'Fiore in stoffa, anche in altri colori',prezzo:'da 15 €',img:'media/margherita-web.jpg',alt:'Margherita in stoffa rosa fatta a mano'}
+ {cat:'bambini',catNome:'Bambini',titolo:'Margherita sorridente',desc:'Fiore in stoffa, anche in altri colori',prezzo:'da 15 €',img:'media/margherita-web.jpg',alt:'Margherita in stoffa rosa fatta a mano'},
+ {cat:'casa',catNome:'Casa',titolo:'Runner da tavola chevron',desc:'Centrotavola all\'uncinetto, grigi e bianchi, su misura',prezzo:'da 45 €',img:'media/runner-chevron-studio-web.jpg',alt:'Runner da tavola all\'uncinetto a chevron grigio e bianco'},
+ {cat:'casa',catNome:'Casa',titolo:'Runner da tavola a cerchi',desc:'Cerchi all\'uncinetto nei toni caldi, colori a scelta',prezzo:'da 45 €',img:'media/runner-cerchi-1-web.jpg',imgs:['media/runner-cerchi-1-web.jpg','media/runner-cerchi-2-web.jpg'],alt:'Runner da tavola a cerchi all\'uncinetto nei toni caldi'},
+ {cat:'casa',catNome:'Casa',titolo:'Cerchio fiori macramè',desc:'Decorazione da parete con fiori e perle in legno',prezzo:'da 25 €',img:'media/cerchio-fiori-web.jpg',alt:'Cerchio decorativo macramè con fiori colorati'},
+ {cat:'bambini',catNome:'Bambini',titolo:'Bamboline in feltro',desc:'Ognuna diversa, vestiti e capelli a scelta',prezzo:'da 12 €',img:'media/bamboline-feltro-web.jpg',alt:'Bamboline in feltro fatte a mano'},
+ {cat:'casa',catNome:'Casa',titolo:'Ghirlanda di casette',desc:'Casette in stoffa cucite a mano, ognuna diversa',prezzo:'da 35 €',img:'media/casette-ghirlanda-web.jpg',imgs:['media/casette-ghirlanda-web.jpg','media/casette-web.jpg','media/casetta-1-web.jpg','media/casetta-2-web.jpg','media/casetta-3-web.jpg'],alt:'Ghirlanda di casette in stoffa cucite a mano'}
+
 ];
 var grid=document.getElementById('galleriaGrid');
 grid.innerHTML=lavori.map(function(l,i){
@@ -821,8 +832,16 @@ document.querySelectorAll('.filtro').forEach(function(btn){
 });
 
 var lb=document.getElementById('lightbox'),ultimoFocus=null;
+var lbImgs=[],lbIdx=0;
+function mostraLbFoto(){document.getElementById('lbImg').src=lbImgs[lbIdx];
+  var multi=lbImgs.length>1;
+  document.getElementById('lbPrev').style.display=multi?'block':'none';
+  document.getElementById('lbNext').style.display=multi?'block':'none';
+  var c=document.getElementById('lbCount');c.style.display=multi?'block':'none';c.textContent=(lbIdx+1)+' / '+lbImgs.length;}
+document.getElementById('lbPrev').addEventListener('click',function(){lbIdx=(lbIdx-1+lbImgs.length)%lbImgs.length;mostraLbFoto();});
+document.getElementById('lbNext').addEventListener('click',function(){lbIdx=(lbIdx+1)%lbImgs.length;mostraLbFoto();});
 function apriLb(l){
-  document.getElementById('lbImg').src=l.img;
+  lbImgs=l.imgs||[l.img];lbIdx=0;mostraLbFoto();
   document.getElementById('lbImg').alt=l.alt;
   document.getElementById('lbCat').textContent=l.catNome;
   document.getElementById('lbTitolo').textContent=l.titolo;
