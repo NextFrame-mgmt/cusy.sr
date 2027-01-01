@@ -22,12 +22,10 @@
 <meta name="twitter:image" content="https://nextframe-mgmt.github.io/cusy.sr/media/og-cusy.jpg">
 <meta name="twitter:image:alt" content="CUSY, sartoria artigianale a Rosolini: cucito a mano, con cura, con la culla in fettuccia personalizzata">
 <meta name="description" content="Cucito a mano a Rosolini: abiti per bambini, corredini nascita, premaman, bomboniere e riparazioni. Pezzi unici, pensati per te.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/cusy.css">
 <link rel="stylesheet" href="css/relancio.css">
 
+<!-- cusy-seo --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"CUSY","url":"https://nextframe-mgmt.github.io/cusy.sr/","telephone":"+393335413189","address":{"@type":"PostalAddress","addressLocality":"Rosolini","addressRegion":"Sicilia","addressCountry":"IT"}}</script><!-- /cusy-seo -->
 </head>
 <body>
 
@@ -148,6 +146,7 @@
       <span class="occhiello rv">Il pezzo forte</span>
       <h2 class="rv" style="--d:.08s">La culla in fettuccia,<br><em>il primo abbraccio</em></h2>
       <p class="rv" style="--d:.16s">È il lavoro di cui vado più fiera: una culla intrecciata <b>interamente a mano</b>, punto dopo punto, personalizzata nei colori e nei dettagli che scegliamo insieme.</p>
+      <p class="rv">Per la destinazione d’uso e le informazioni di sicurezza, chiedimi i dettagli prima di ordinare.</p>
       <p class="rv" style="--d:.24s">Trascina il filmato: dal pancione alla culla finita, con il nome ricamato sul davanti. Ogni culla nasce <b>su ordinazione</b>, nei colori della cameretta.</p>
       <ul class="culla-dettagli rv" style="--d:.32s">
         <li><span class="segno">✂</span><span><b>Nome ricamato a mano</b> sul davanti, come «Andrea» nel filmato</span></li>
@@ -172,6 +171,13 @@
       <h2>I miei lavori <em>appesi al filo</em></h2>
       <p>Filtra per categoria e tocca una foto per la scheda. Ogni modello si può rifare su misura, nei tuoi colori.</p>
     </div>
+    <nav class="categorie-link" aria-label="Esplora le categorie">
+      <a href="catalogo/categoria-nascita.html">Nascita</a>
+      <a href="catalogo/categoria-bambini.html">Bambini</a>
+      <a href="catalogo/categoria-bomboniere.html">Bomboniere</a>
+      <a href="catalogo/categoria-casa.html">Casa</a>
+      <a href="catalogo/categoria-creazioni-speciali.html">Creazioni speciali</a>
+    </nav>
     <div class="filtri rv" role="group" aria-label="Filtra la galleria per categoria">
       <button class="filtro attivo" data-filtro="tutti" aria-pressed="true">Tutti</button>
       <button class="filtro" data-filtro="bambini" aria-pressed="false">Bambini</button>
@@ -248,6 +254,7 @@
     <footer>
       <span><b class="serif" style="font-size:20px;color:var(--inchiostro)">CUSY.</b> Sartoria artigianale · Rosolini (Siracusa), Sicilia</span>
       <span>Cucito a mano, con cura · Lavorazioni su ordinazione</span>
+      <a href="informazioni.html">Informazioni sugli ordini e sui dati</a>
     </footer>
   </div>
 </section>
@@ -262,7 +269,20 @@
       <h3 id="lbTitolo"></h3>
       <p id="lbDesc"></p>
       <div class="lb-prezzo" id="lbPrezzo"></div>
-      <a class="btn" id="lbCta" target="_blank" rel="noopener" href="https://wa.me/393335413189"><span>Chiedi questo modello</span></a>
+      <a class="scheda-link" id="lbScheda" href="catalogo/categoria-nascita.html">Pagina del prodotto</a>
+      <div class="personalizza" id="personalizza">
+        <h4>Personalizza la richiesta</h4>
+        <p>Indica i dettagli che desideri. Li troverai nel messaggio WhatsApp.</p>
+        <label for="richiestaColore">Colore o tessuto preferito</label>
+        <input id="richiestaColore" type="text" maxlength="100" placeholder="Da concordare">
+        <label for="richiestaNome">Nome da ricamare, se previsto</label>
+        <input id="richiestaNome" type="text" maxlength="80" placeholder="Facoltativo">
+        <label for="richiestaQuantita">Quantità</label>
+        <input id="richiestaQuantita" type="number" min="1" max="999" value="1" inputmode="numeric">
+        <label for="richiestaDettagli">Altri dettagli o data desiderata</label>
+        <textarea id="richiestaDettagli" rows="2" maxlength="400" placeholder="Facoltativo"></textarea>
+      </div>
+      <a class="btn" id="lbCta" target="_blank" rel="noopener" href="https://wa.me/393335413189"><span>Apri WhatsApp con la richiesta</span></a>
       <p style="margin:18px 0 0;font-size:13.5px">Si rifà su misura nei tuoi colori. Spedizione gratuita sopra i 50&nbsp;€, ritiro gratuito a Rosolini.</p>
     </div>
   </div>

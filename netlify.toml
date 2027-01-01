@@ -1,0 +1,9 @@
+[build]
+  command = "node tools/build.cjs"
+  publish = "dist"
+
+[context.deploy-preview.environment]
+  ROBOTS_NOINDEX = "true"
+
+[context.branch-deploy.environment]
+  ROBOTS_NOINDEX = "true"

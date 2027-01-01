@@ -12,6 +12,17 @@ Servizi, lavori, passaggi e domande frequenti sono definiti in `js/cusy.js`. Dop
 
 Gli stili di base sono in `css/cusy.css`, con gli aggiornamenti di impaginazione in `css/relancio.css`. Le immagini e i video sono in `media/`.
 
+## Catalogo, SEO e pubblicazione
+
+1. Modificare i contenuti in `js/cusy.js`.
+2. Eseguire `node tools/prerender.cjs` e `node tools/genera-sito.cjs` per aggiornare homepage, schede, categorie, sitemap e robots.
+3. Eseguire `node tools/test.cjs` per compilare e verificare i collegamenti della versione distribuibile.
+4. `node tools/build.cjs` genera `dist/`, la directory pubblicata da Netlify. I file multimediali non utilizzati restano nel repository e non vengono copiati nella build.
+
+`site.config.json` contiene l’indirizzo canonico di partenza. In produzione Netlify usa il suo URL del progetto oppure `SITE_URL` se impostato. Le build di anteprima hanno direttive di non indicizzazione. I caratteri sono serviti localmente e le licenze sono in `css/OFL-*.txt`.
+
+Le guide operative sono in `GUIDA-LANCIO.md`, `GUIDA-WHATSAPP.md`, `PIANO-EDITORIALE.md` e `BOZZE-INFORMATIVE.md`. Il foglio `KPI.csv` è per il monitoraggio manuale.
+
 ## Prima della pubblicazione
 
 - Verificare con la titolare prezzi, tempi, spedizione, recapito WhatsApp e disponibilità dei prodotti.
