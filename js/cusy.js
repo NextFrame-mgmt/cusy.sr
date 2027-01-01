@@ -10,7 +10,8 @@ var riduci=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function(){
   var voci=['Abiti per bambini','Corredini nascita','Fiocchi personalizzati','Premaman','Bomboniere','Riparazioni','Pezzi unici'];
   var html=voci.map(function(v){return '<span>'+v+'</span><b>✂</b>';}).join('');
-  document.getElementById('marqueeTrack').innerHTML=html+html;
+  var track=document.getElementById('marqueeTrack');
+  if(track)track.innerHTML=html+html;
 })();
 
 var servizi=[
@@ -101,6 +102,23 @@ document.querySelectorAll('.filtro').forEach(function(btn){
 
 var lb=document.getElementById('lightbox'),ultimoFocus=null;
 var lbImgs=[],lbIdx=0;
+var modelloAttivo=null;
+function slugCUSY(testo){
+  return testo.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+}
+function aggiornaRichiesta(){
+  if(!modelloAttivo)return;
+  var valore=function(id){return document.getElementById(id).value.trim();};
+  var quantita=Number(valore('richiestaQuantita'));
+  var righe=['Ciao Concy! Vorrei un preventivo per '+modelloAttivo.titolo+'.'];
+  if(valore('richiestaColore'))righe.push('Colore o tessuto: '+valore('richiestaColore'));
+  if(valore('richiestaNome'))righe.push('Nome da ricamare: '+valore('richiestaNome'));
+  if(Number.isInteger(quantita)&&quantita>=1&&quantita<=999)righe.push('Quantità: '+quantita);
+  if(valore('richiestaDettagli'))righe.push('Dettagli: '+valore('richiestaDettagli'));
+  righe.push('Mi puoi indicare prezzo e tempi?');
+  document.getElementById('lbCta').href=wa(righe.join('\n'));
+}
+document.getElementById('personalizza').addEventListener('input',aggiornaRichiesta);
 function mostraLbFoto(){document.getElementById('lbImg').src=lbImgs[lbIdx];
   var multi=lbImgs.length>1;
   document.getElementById('lbPrev').style.display=multi?'block':'none';
@@ -109,13 +127,17 @@ function mostraLbFoto(){document.getElementById('lbImg').src=lbImgs[lbIdx];
 document.getElementById('lbPrev').addEventListener('click',function(){lbIdx=(lbIdx-1+lbImgs.length)%lbImgs.length;mostraLbFoto();});
 document.getElementById('lbNext').addEventListener('click',function(){lbIdx=(lbIdx+1)%lbImgs.length;mostraLbFoto();});
 function apriLb(l){
+  modelloAttivo=l;
+  ['richiestaColore','richiestaNome','richiestaDettagli'].forEach(function(id){document.getElementById(id).value='';});
+  document.getElementById('richiestaQuantita').value='1';
+  document.getElementById('lbScheda').href='catalogo/'+slugCUSY(l.titolo)+'.html';
   lbImgs=l.imgs||[l.img];lbIdx=0;mostraLbFoto();
   document.getElementById('lbImg').alt=l.alt;
   document.getElementById('lbCat').textContent=l.catNome;
   document.getElementById('lbTitolo').textContent=l.titolo;
   document.getElementById('lbDesc').textContent=l.desc+'. Ogni pezzo è unico: lo rifaccio su misura nei colori e nei dettagli che preferisci.';
   document.getElementById('lbPrezzo').innerHTML=l.prezzo.replace(/^da /,'<small>da</small> ').replace(/^coppia da /,'<small>coppia da</small> ');
-  document.getElementById('lbCta').href=wa('Ciao Concy! Vorrei chiedere questo modello: '+l.titolo+' ('+l.prezzo+').');
+  aggiornaRichiesta();
   ultimoFocus=document.activeElement;
   lb.classList.add('aperta');document.body.style.overflow='hidden';
   document.getElementById('lbChiudi').focus();
@@ -140,7 +162,7 @@ document.addEventListener('keydown',function(e){
     }
   }
   if(e.key==='Tab'&&lb.classList.contains('aperta')){
-    var controls=Array.from(lb.querySelectorAll('button,a[href]')).filter(function(el){return el.getClientRects().length;});
+    var controls=Array.from(lb.querySelectorAll('button,a[href],input,textarea')).filter(function(el){return el.getClientRects().length;});
     var first=controls[0],last=controls[controls.length-1];
     if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
@@ -414,3 +436,13 @@ document.querySelectorAll('.mobile-menu a').forEach(function(a){
   stage.addEventListener('pointerup',fineTrascino);
   stage.addEventListener('pointercancel',fineTrascino);
 })();
+
+document.getElementById('lbCta').addEventListener('click',function(e){
+  var quantita=document.getElementById('richiestaQuantita');
+  if(!quantita.checkValidity()){e.preventDefault();quantita.reportValidity();}
+});
+var modelloUrl=new URLSearchParams(window.location.search).get('modello');
+if(modelloUrl){
+  var trovato=lavori.find(function(l){return slugCUSY(l.titolo)===modelloUrl;});
+  if(trovato)apriLb(trovato);
+}
