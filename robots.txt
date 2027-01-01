@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nextframe-mgmt.github.io/cusy.sr/sitemap.xml
